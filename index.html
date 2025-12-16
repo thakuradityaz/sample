@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amisha & Aditya | Cartoon Love Story</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Nunito:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-pink: #ffb8d9;
+            --light-pink: #ffe6f2;
+            --dark-pink: #ff85b3;
+            --blue: #85d7ff;
+            --yellow: #ffde59;
+            --green: #a2ff9a;
+            --text-color: #5a3d5c;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #fff9fb;
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image: radial-gradient(circle at 10% 20%, rgba(255, 184, 217, 0.1) 0%, transparent 20%), 
+                            radial-gradient(circle at 90% 80%, rgba(133, 215, 255, 0.1) 0%, transparent 20%);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--primary-pink);
+            padding: 25px 0;
+            text-align: center;
+            border-bottom: 8px dashed var(--blue);
+            position: relative;
+            z-index: 10;
+        }
+
+        .cloud {
+            position: absolute;
+            background-color: white;
+            border-radius: 50%;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.8);
+        }
+
+        .cloud-1 {
+            width: 100px;
+            height: 40px;
+            top: 10px;
+            left: 10%;
+            animation: float 8s infinite ease-in-out;
+        }
+
+        .cloud-2 {
+            width: 80px;
+            height: 30px;
+            top: 30px;
+            right: 15%;
+            animation: float 10s infinite ease-in-out 1s;
+        }
+
+        .cloud-3 {
+            width: 120px;
+            height: 50px;
+            bottom: 10px;
+            left: 20%;
+            animation: float 12s infinite ease-in-out 2s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .logo {
+            font-family: 'Comic Neue', cursive;
+            font-size: 3.8rem;
+            color: white;
+            margin-bottom: 5px;
+            text-shadow: 3px 3px 0 var(--blue),
+                         -1px -1px 0 var(--blue),
+                         1px -1px 0 var(--blue),
+                         -1px 1px 0 var(--blue);
+            letter-spacing: 1px;
+        }
+
+        .subtitle {
+            font-family: 'Comic Neue', cursive;
+            font-size: 1.4rem;
+            color: white;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-shadow: 2px 2px 0 var(--dark-pink);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 60px 0 40px;
+            text-align: center;
+            position: relative;
+        }
+
+        .cartoon-couple {
+            width: 320px;
+            height: 300px;
+            margin: 0 auto 30px;
+            position: relative;
+            background-image: url('https://cdn.pixabay.com/photo/2017/09/01/00/38/png-2702691_1280.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.1));
+        }
+
+        .floating-hearts {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .floating-heart {
+            position: absolute;
+            color: var(--dark-pink);
+            font-size: 24px;
+            animation: floatUp 5s infinite linear;
+        }
+
+        @keyframes floatUp {
+            0% { 
+                transform: translateY(0) scale(0.8); 
+                opacity: 0;
+            }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { 
+                transform: translateY(-100px) scale(1.2); 
+                opacity: 0;
+            }
+        }
+
+        .hero h1 {
+            font-family: 'Comic Neue', cursive;
+            font-size: 3.2rem;
+            color: var(--text-color);
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 0 var(--yellow);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto 25px;
+            color: #7a5d7c;
+            background-color: rgba(255, 255, 255, 0.7);
+            padding: 15px;
+            border-radius: 20px;
+            border: 4px dotted var(--primary-pink);
+        }
+
+        /* Character Profiles */
+        .profiles {
+            padding: 70px 0;
+            background-color: var(--light-pink);
+            border-top: 8px dashed var(--blue);
+            border-bottom: 8px dashed var(--blue);
+        }
+
+        .section-title {
+            font-family: 'Comic Neue', cursive;
+            font-size: 3rem;
+            text-align: center;
+            color: var(--text-color);
+            margin-bottom: 50px;
+            text-shadow: 2px 2px 0 var(--yellow);
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background-color: var(--green);
+            border-radius: 3px;
+        }
+
+        .profile-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 50px;
+        }
+
+        .profile-card {
+            flex: 1;
+            min-width: 300px;
+            max-width: 500px;
+            background-color: white;
+            border-radius: 25px;
+            padding: 30px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            border: 6px solid;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .profile-card.amisha {
+            border-color: var(--primary-pink);
+        }
+
+        .profile-card.aditya {
+            border-color: var(--blue);
+        }
+
+        .profile-card::before {
+            content: "";
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            border-radius: 30px;
+            z-index: -1;
+            background: linear-gradient(45deg, var(--primary-pink), var(--blue), var(--yellow));
+            animation: rotate 10s linear infinite;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .profile-image {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin: 0 auto 25px;
+            border: 6px solid;
+            overflow: hidden;
+            background-color: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4.5rem;
+        }
+
+        .amisha .profile-image {
+            border-color: var(--primary-pink);
+            background-color: var(--light-pink);
+            color: var(--dark-pink);
+        }
+
+        .aditya .profile-image {
+            border-color: var(--blue);
+            background-color: #e6f7ff;
+            color: var(--blue);
+        }
+
+        .profile-card h3 {
+            font-family: 'Comic Neue', cursive;
+            font-size: 2.2rem;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .profile-card p {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .traits {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .trait {
+            background-color: var(--yellow);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* Love Story */
+        .love-story {
+            padding: 80px 0;
+            position: relative;
+        }
+
+        .story-timeline {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .story-timeline::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 8px;
+            height: 100%;
+            background-color: var(--primary-pink);
+            border-radius: 4px;
+        }
+
+        .story-item {
+            display: flex;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .story-item:nth-child(odd) {
+            flex-direction: row;
+        }
+
+        .story-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .story-content {
+            flex: 1;
+            background-color: white;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            border: 4px solid;
+            position: relative;
+        }
+
+        .story-item:nth-child(odd) .story-content {
+            border-color: var(--blue);
+            margin-right: 40px;
+        }
+
+        .story-item:nth-child(even) .story-content {
+            border-color: var(--primary-pink);
+            margin-left: 40px;
+        }
+
+        .story-content h3 {
+            font-family: 'Comic Neue', cursive;
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: var(--text-color);
+        }
+
+        .story-icon {
+            position: absolute;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 2;
+        }
+
+        .story-item:nth-child(odd) .story-icon {
+            right: -35px;
+            background-color: var(--blue);
+        }
+
+        .story-item:nth-child(even) .story-icon {
+            left: -35px;
+            background-color: var(--primary-pink);
+        }
+
+        /* Cartoon Gallery */
+        .cartoon-gallery {
+            padding: 70px 0;
+            background-color: var(--light-pink);
+            border-top: 8px dashed var(--blue);
+            border-bottom: 8px dashed var(--blue);
+        }
+
+        .gallery-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .cartoon-item {
+            height: 250px;
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            border: 5px solid white;
+            transition: transform 0.3s ease;
+            background-color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: var(--dark-pink);
+        }
+
+        .cartoon-item:hover {
+            transform: scale(1.05) rotate(2deg);
+        }
+
+        .cartoon-item:nth-child(2) {
+            color: var(--blue);
+        }
+
+        .cartoon-item:nth-child(3) {
+            color: var(--yellow);
+        }
+
+        .cartoon-item:nth-child(4) {
+            color: var(--green);
+        }
+
+        /* Messages */
+        .messages {
+            padding: 80px 0;
+        }
+
+        .message-bubbles {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .bubble {
+            padding: 25px;
+            border-radius: 30px;
+            position: relative;
+            max-width: 80%;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .bubble::after {
+            content: "";
+            position: absolute;
+            width: 0;
+            height: 0;
+            border-style: solid;
+        }
+
+        .bubble.left {
+            align-self: flex-start;
+            background-color: var(--blue);
+            color: white;
+            border-bottom-left-radius: 5px;
+        }
+
+        .bubble.left::after {
+            left: -20px;
+            top: 25px;
+            border-width: 15px 20px 15px 0;
+            border-color: transparent var(--blue) transparent transparent;
+        }
+
+        .bubble.right {
+            align-self: flex-end;
+            background-color: var(--primary-pink);
+            color: white;
+            border-bottom-right-radius: 5px;
+        }
+
+        .bubble.right::after {
+            right: -20px;
+            top: 25px;
+            border-width: 15px 0 15px 20px;
+            border-color: transparent transparent transparent var(--primary-pink);
+        }
+
+        .bubble h4 {
+            font-family: 'Comic Neue', cursive;
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--text-color);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+            border-top: 8px dashed var(--yellow);
+        }
+
+        .footer-logo {
+            font-family: 'Comic Neue', cursive;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--primary-pink);
+            text-shadow: 2px 2px 0 var(--dark-pink);
+        }
+
+        .footer-hearts {
+            font-size: 2rem;
+            margin: 20px 0;
+            color: var(--yellow);
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .copyright {
+            margin-top: 20px;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 2.8rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .cartoon-couple {
+                width: 280px;
+                height: 260px;
+            }
+            
+            .section-title {
+                font-size: 2.5rem;
+            }
+            
+            .story-timeline::before {
+                left: 30px;
+            }
+            
+            .story-item {
+                flex-direction: row !important;
+                margin-left: 60px;
+            }
+            
+            .story-item:nth-child(odd) .story-content,
+            .story-item:nth-child(even) .story-content {
+                margin: 0;
+            }
+            
+            .story-item:nth-child(odd) .story-icon,
+            .story-item:nth-child(even) .story-icon {
+                left: -50px;
+                right: auto;
+            }
+            
+            .bubble {
+                max-width: 90%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="cloud cloud-1"></div>
+        <div class="cloud cloud-2"></div>
+        <div class="cloud cloud-3"></div>
+        <div class="container">
+            <h1 class="logo">Amisha & Aditya</h1>
+            <p class="subtitle">A Cartoon Love Story ❤️</p>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="cartoon-couple">
+                <div class="floating-hearts" id="hearts-container"></div>
+            </div>
+            <h1>Amisha Singh Bagri</h1>
+            <p>The cutest, most adorable girl who has completely stolen Aditya Pratap Singh Chauhan's heart! Their love is like a beautiful cartoon - colorful, joyful, and full of happy moments.</p>
+            <div class="bubble left" style="max-width: 600px; margin: 0 auto;">
+                <h4>Aditya's Promise:</h4>
+                <p>"I'll always be your biggest fan, your best friend, and the one who loves you more than any cartoon character could ever express!"</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Character Profiles -->
+    <section class="profiles">
+        <div class="container">
+            <h2 class="section-title">Our Cartoon Characters</h2>
+            <div class="profile-container">
+                <div class="profile-card amisha">
+                    <div class="profile-image">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Amisha Singh Bagri</h3>
+                    <p>The beautiful heroine of our story! With a smile that brightens up the whole world and a heart full of love.</p>
+                    <div class="traits">
+                        <span class="trait">Super Cute</span>
+                        <span class="trait">Kind-hearted</span>
+                        <span class="trait">Funny</span>
+                        <span class="trait">Loyal</span>
+                        <span class="trait">Adorable</span>
+                    </div>
+                </div>
+                
+                <div class="profile-card aditya">
+                    <div class="profile-image">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <h3>Aditya Pratap Singh Chauhan</h3>
+                    <p>The lucky hero who gets to love Amisha! His world is brighter and happier because of her.</p>
+                    <div class="traits">
+                        <span class="trait">Romantic</span>
+                        <span class="trait">Caring</span>
+                        <span class="trait">Protective</span>
+                        <span class="trait">Loyal</span>
+                        <span class="trait">Loving</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Love Story -->
+    <section class="love-story">
+        <div class="container">
+            <h2 class="section-title">Our Love Story</h2>
+            <div class="story-timeline">
+                <div class="story-item">
+                    <div class="story-content">
+                        <h3>The Beginning</h3>
+                        <p>When Aditya first met Amisha, it was like a scene from the happiest cartoon. He knew immediately there was something special about her.</p>
+                    </div>
+                    <div class="story-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+                
+                <div class="story-item">
+                    <div class="story-content">
+                        <h3>Falling in Love</h3>
+                        <p>Every moment spent together felt magical. Laughing, talking, sharing dreams - their connection grew stronger each day.</p>
+                    </div>
+                    <div class="story-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                </div>
+                
+                <div class="story-item">
+                    <div class="story-content">
+                        <h3>Beautiful Together</h3>
+                        <p>Amisha and Aditya's love creates a beautiful story that's even better than any cartoon - because it's real and it's theirs.</p>
+                    </div>
+                    <div class="story-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cartoon Gallery -->
+    <section class="cartoon-gallery">
+        <div class="container">
+            <h2 class="section-title">Cartoon Moments</h2>
+            <div class="gallery-container">
+                <div class="cartoon-item">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <div class="cartoon-item">
+                    <i class="fas fa-kiss-wink-heart"></i>
+                </div>
+                <div class="cartoon-item">
+                    <i class="fas fa-star"></i>
+                </div>
+                <div class="cartoon-item">
+                    <i class="fas fa-gift"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Messages -->
+    <section class="messages">
+        <div class="container">
+            <h2 class="section-title">Cartoon Love Messages</h2>
+            <div class="message-bubbles">
+                <div class="bubble left">
+                    <h4>Aditya to Amisha:</h4>
+                    <p>My dearest Amisha, you're the most beautiful girl in my cartoon world! Every day with you feels like a happy episode where everything is colorful and perfect. I love your smile, your laugh, and everything about you. You're my favorite person in the whole universe! ❤️</p>
+                </div>
+                
+                <div class="bubble right">
+                    <h4>Amisha to Aditya:</h4>
+                    <p>My sweet Aditya, you make my life feel like a wonderful cartoon where every day is an adventure filled with love and happiness. Thank you for always being there for me and for loving me so much. You're the best thing that's ever happened to me! 💖</p>
+                </div>
+                
+                <div class="bubble left">
+                    <h4>Aditya's Promise:</h4>
+                    <p>I promise to always make you smile, to be there when you need me, and to love you more with each passing day. You're not just my girlfriend, you're my favorite cartoon character, my best friend, and my forever love! 🌟</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-logo">Amisha ♡ Aditya</div>
+            <div class="footer-hearts">
+                <i class="fas fa-heart"></i> <i class="fas fa-heart"></i> <i class="fas fa-heart"></i>
+            </div>
+            <p>A cartoon love story that gets better with every episode!</p>
+            <p class="copyright">Created with lots of love for the cutest couple ever! | Forever Together ❤️</p>
+        </div>
+    </footer>
+
+    <script>
+        // Create floating hearts
+        document.addEventListener('DOMContentLoaded', function() {
+            const heartsContainer = document.getElementById('hearts-container');
+            const heartCount = 15;
+            
+            for (let i = 0; i < heartCount; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('floating-heart');
+                heart.innerHTML = '❤';
+                
+                // Random position
+                const left = Math.random() * 100;
+                const delay = Math.random() * 5;
+                const duration = 3 + Math.random() * 3;
+                const size = 0.8 + Math.random() * 0.7;
+                
+                heart.style.left = `${left}%`;
+                heart.style.animationDelay = `${delay}s`;
+                heart.style.animationDuration = `${duration}s`;
+                heart.style.fontSize = `${size * 24}px`;
+                
+                heartsContainer.appendChild(heart);
+            }
+            
+            // Add click effect for hearts
+            document.body.addEventListener('click', function(e) {
+                const heart = document.createElement('div');
+                heart.classList.add('floating-heart');
+                heart.innerHTML = '❤';
+                heart.style.position = 'fixed';
+                heart.style.left = `${e.clientX - 10}px`;
+                heart.style.top = `${e.clientY - 10}px`;
+                heart.style.fontSize = '28px';
+                heart.style.zIndex = '1000';
+                heart.style.pointerEvents = 'none';
+                heart.style.animation = 'floatUp 2s ease-in-out forwards';
+                
+                document.body.appendChild(heart);
+                
+                // Remove heart after animation
+                setTimeout(() => {
+                    heart.remove();
+                }, 2000);
+            });
+            
+            // Add floating clouds to the hero section
+            const hero = document.querySelector('.hero');
+            for (let i = 0; i < 5; i++) {
+                const cloud = document.createElement('div');
+                cloud.classList.add('cloud');
+                
+                const size = 40 + Math.random() * 60;
+                const top = Math.random() * 100;
+                const left = Math.random() * 100;
+                const duration = 15 + Math.random() * 15;
+                const delay = Math.random() * 5;
+                
+                cloud.style.width = `${size}px`;
+                cloud.style.height = `${size * 0.4}px`;
+                cloud.style.top = `${top}%`;
+                cloud.style.left = `${left}%`;
+                cloud.style.animationDuration = `${duration}s`;
+                cloud.style.animationDelay = `${delay}s`;
+                
+                hero.appendChild(cloud);
+            }
+        });
+    </script>
+</body>
+</html>
